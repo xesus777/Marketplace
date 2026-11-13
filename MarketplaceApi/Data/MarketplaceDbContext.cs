@@ -2,9 +2,10 @@
 #nullable disable
 using System;
 using System.Collections.Generic;
+using MarketplaceApi.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace MarketplaceApi.Models; 
+namespace MarketplaceApi.Data; 
 
 public partial class MarketplaceDbContext : DbContext
 {
