@@ -1,0 +1,78 @@
+﻿<Page x:Class="MarketplaceWpf.Views.Pages.CartPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:MarketplaceWpf.Views.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="CartPage">
+
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="340"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" Margin="0,0,25,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Корзина" FontSize="22" Margin="0,0,0,15"/>
+
+            <ListView Grid.Row="1" x:Name="CartList" BorderThickness="0">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding ProductName}" FontSize="15"/>
+                                <TextBlock Text="{Binding Price, StringFormat='Цена: {0:N2} ₽'}" Foreground="Gray" FontSize="12"/>
+                                <TextBlock Text="{Binding TotalPrice, StringFormat='Сумма: {0:N2} ₽'}" Foreground="#5B21B6" Margin="0,2,0,0"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0">
+                                <Button Content="-" Width="28" Height="28" Cursor="Hand" Click="DecreaseQty_Click" Tag="{Binding}"/>
+                                <TextBlock Text="{Binding Quantity}" Width="36" TextAlignment="Center" VerticalAlignment="Center"/>
+                                <Button Content="+" Width="28" Height="28" Cursor="Hand" Click="IncreaseQty_Click" Tag="{Binding}"/>
+                            </StackPanel>
+
+                            <Button Grid.Column="2" Content="Удалить" Height="28" Padding="10,0" VerticalAlignment="Center"
+                                    Foreground="#DC2626" Background="Transparent" BorderThickness="0" Cursor="Hand"
+                                    Click="RemoveItem_Click" Tag="{Binding}"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Grid>
+
+        <StackPanel Grid.Column="1" VerticalAlignment="Top" Margin="0,42,0,0">
+            <TextBlock Text="Оформление заказа" FontSize="18" Margin="0,0,0,12"/>
+            <TextBlock x:Name="TotalAmountText" Text="Итого: 0.00 ₽" FontSize="20" Foreground="#5B21B6" Margin="0,0,0,16"/>
+
+            <TextBlock Text="Способ получения:" Margin="0,0,0,8"/>
+            <RadioButton x:Name="PickupRadio" Content="Самовывоз из ПВЗ" IsChecked="True" Checked="DeliveryType_Changed"/>
+            <RadioButton x:Name="DeliveryRadio" Content="Доставка по адресу (от 600 руб.)" Margin="0,6,0,12" Checked="DeliveryType_Changed"/>
+
+            <StackPanel x:Name="PickupPanel" Margin="0,0,0,15">
+                <TextBlock Text="Выберите ПВЗ:" Foreground="Gray" FontSize="12" Margin="0,0,0,4"/>
+                <ComboBox x:Name="PickupComboBox" DisplayMemberPath="Address" Height="32"/>
+            </StackPanel>
+
+            <StackPanel x:Name="AddressPanel" Visibility="Collapsed" Margin="0,0,0,15">
+                <TextBlock Text="Адрес доставки:" Foreground="Gray" FontSize="12" Margin="0,0,0,4"/>
+                <TextBox x:Name="AddressBox" Height="32" Padding="8,0" VerticalContentAlignment="Center"/>
+            </StackPanel>
+
+            <Button Content="Оформить заказ" Height="40" Background="#10B981" Foreground="White"
+                    FontSize="14" BorderThickness="0" Cursor="Hand" Click="Checkout_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

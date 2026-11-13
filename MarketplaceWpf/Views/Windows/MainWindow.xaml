@@ -1,0 +1,44 @@
+﻿<Window x:Class="MarketplaceWpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MarketplaceWpf"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="56"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Background="#5B21B6">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0">
+                <TextBlock Text="Маркетплейс" Foreground="White" FontSize="18" VerticalAlignment="Center" Margin="0,0,25,0"/>
+
+                <Button Content="Каталог" Background="Transparent" Foreground="White" BorderThickness="0"
+                        Padding="12,6" Cursor="Hand" Click="Catalog_Click"/>
+
+                <Button x:Name="FavoritesBtn" Content="Избранное" Background="Transparent" Foreground="White" BorderThickness="0"
+                        Padding="12,6" Cursor="Hand" Visibility="Collapsed" Click="Favorites_Click"/>
+
+                <Button x:Name="CartBtn" Content="Корзина" Background="Transparent" Foreground="White" BorderThickness="0"
+                        Padding="12,6" Cursor="Hand" Visibility="Collapsed" Click="Cart_Click"/>
+
+                <Button x:Name="OrdersBtn" Content="Мои заказы" Background="Transparent" Foreground="White" BorderThickness="0"
+                        Padding="12,6" Cursor="Hand" Visibility="Collapsed" Click="Orders_Click"/>
+
+                <Button x:Name="AdminBtn" Content="Админ-панель" Background="#7C3AED" Foreground="White" BorderThickness="0"
+                        Padding="12,6" Margin="10,0,0,0" Cursor="Hand" Visibility="Collapsed" Click="Admin_Click"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="20,0">
+                <TextBlock x:Name="UserInfoText" Text="Гость" Foreground="White" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                <Button x:Name="AuthBtn" Content="Войти" Background="White" Foreground="#5B21B6" BorderThickness="0"
+                        Padding="14,6" Cursor="Hand" Click="Auth_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <Frame Grid.Row="1" x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Window>
