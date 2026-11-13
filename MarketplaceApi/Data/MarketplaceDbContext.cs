@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
-namespace MarketplaceApi.Models;
+namespace MarketplaceApi.Models; 
 
 public partial class MarketplaceDbContext : DbContext
 {
